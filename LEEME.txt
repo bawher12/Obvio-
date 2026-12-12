@@ -1,0 +1,33 @@
+LIBRERÍAS EXTERNAS DE OBVIO! (copias exactas, alojadas en tu propio sitio)
+
+Por qué: así la app ya no descarga código de terceros cada vez que se abre. Lo que corre es esto, y solo cambia si tú lo cambias.
+
+Cada archivo es idéntico al publicado en npm para esa versión (sin modificar):
+
+- vendor/supabase.js
+    paquete: @supabase/supabase-js@2.45.4  (archivo dist/umd/supabase.js)
+    SHA-256: 8596965fe918e656600a1b568d3a168f5c0d3d22a600886bb6f44a6555db01e7
+    SHA-384 (formato SRI): sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o
+
+- vendor/591.supabase.js
+    paquete: @supabase/supabase-js@2.45.4  (archivo dist/umd/591.supabase.js)
+    SHA-256: 9c305b77dab63dd79eb96efab9069366fb2255bd8731d6b862287558d2560406
+    SHA-384 (formato SRI): sha384-GVm+3s/Q8VR1eI+eIiX6/1MOnmgAJ3+qW9lgbyukiMAZd0QuDUXT1MAJTy+gaEkY
+
+- vendor/jspdf.umd.min.js
+    paquete: jspdf@2.5.1  (archivo dist/jspdf.umd.min.js)
+    SHA-256: 98ccf17aa10c20bb1301762618fcc9b6ab3a4e7f26b6071d64d0b41154df3875
+    SHA-384 (formato SRI): sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk
+
+- vendor/jszip.min.js
+    paquete: jszip@3.10.1  (archivo dist/jszip.min.js)
+    SHA-256: acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e
+    SHA-384 (formato SRI): sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG
+
+Cómo verificarlo tú (necesitas Node.js):
+  npm pack @supabase/supabase-js@2.45.4 jspdf@2.5.1 jszip@3.10.1
+  Descomprime cada .tgz, busca el archivo indicado arriba y compara su SHA-256 con el de esta lista (en Windows: certutil -hashfile archivo SHA256).
+
+Para actualizar una librería: descarga la nueva versión de npm, reemplaza el archivo, prueba la app (inicio de sesión, PDF y descarga ZIP) y vuelve a calcular el hash.
+
+Nota: 591.supabase.js es un fragmento mínimo que Supabase solo usa fuera del navegador; se incluye para que la librería quede completa.

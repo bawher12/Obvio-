@@ -570,6 +570,7 @@ if(instalada()&&$("ib"))$("ib").remove();
 $("lg").onclick=()=>setLang(LANG=="en"?"es":"en");setLangUI();
 $("bell").onclick=()=>{VIEW="notif";route()};$("mn").onclick=abrirMenu;$("dwb").onclick=cerrarMenu;document.addEventListener("keydown",e=>{if(e.key=="Escape")cerrarMenu()});
 trad(document.body);
+window.__obvioListo=true;   /* el código de la app cargó completo: la red de seguridad de tema.js ya no hace falta */
 {const sp=$("splash");let primera=true;try{primera=!sessionStorage.obvio_sp;sessionStorage.obvio_sp=1}catch(e){}
  if(!primera||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))sp.remove();
  Promise.all([new Promise(r=>setTimeout(r,primera?1200:0)),arrancar()]).catch(()=>{}).then(()=>{if(sp.isConnected){sp.classList.add("out");setTimeout(()=>sp.remove(),500)}})}

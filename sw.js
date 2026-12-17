@@ -1,4 +1,4 @@
-const C='obvio-v5',F=['./','index.html','app.js','tema.js','manifest.json','icon.svg','vendor/supabase.js','vendor/jspdf.umd.min.js','vendor/jszip.min.js'];
+const C='obvio-v6',F=['./','index.html','app.js','tema.js','manifest.json','icon.svg','vendor/supabase.js','vendor/jspdf.umd.min.js','vendor/jszip.min.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(F.map(u=>c.add(u).catch(()=>{})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
